@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="refresh" content="60">
+<title>Kindle test</title>
+<style>
+  body { font-family: sans-serif; text-align: center; margin: 0; padding: 40px 10px; }
+  .big { font-size: 160px; font-weight: bold; line-height: 1; }
+  .mid { font-size: 40px; margin-top: 30px; }
+  .small { font-size: 26px; margin-top: 40px; color: #333; }
+</style>
+</head>
+<body>
+  <div class="mid">Tuần này</div>
+  <div class="big">42%</div>
+  <div class="mid">Giờ hiện tại: <b id="clock">--:--</b></div>
+  <div class="small">Trang tải lại lúc: <b id="loaded">--:--</b></div>
+  <div class="small">Trang tự tải lại mỗi 60 giây</div>
+<script>
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function hm(d) { return two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds()); }
+  document.getElementById("loaded").innerHTML = hm(new Date());
+  function tick() { document.getElementById("clock").innerHTML = hm(new Date()).substr(0, 5); }
+  tick();
+  setInterval(tick, 10000);
+  setTimeout(function () { location.reload(); }, 60000);
+</script>
+</body>
+</html>
