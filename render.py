@@ -137,6 +137,7 @@ CSS = """
 body{width:1072px;height:1448px;background:#fff;color:#000;font-family:'Be Vietnam Pro','Noto Sans','DejaVu Sans',sans-serif;padding:44px 56px;overflow:hidden;position:relative}
 .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #000;padding-bottom:12px;font-size:30px;font-weight:600}
 .head span{font-size:24px;font-weight:400;color:#444}
+.stale{background:#000;color:#fff;padding:2px 10px;font-weight:600}
 .claude{padding-top:6px}
 .top{display:flex;align-items:center;gap:28px}
 .big{font-size:300px;font-weight:800;line-height:.95;letter-spacing:-12px}
@@ -154,7 +155,7 @@ body{width:1072px;height:1448px;background:#fff;color:#000;font-family:'Be Vietn
 .days span{position:absolute;transform:translateX(-50%);top:4px}
 .pace{font-size:28px;font-weight:600;margin-top:6px}
 .minis{display:flex;gap:40px;margin-top:22px}
-.mini{flex:1}
+.mini{flex:0 0 calc(50% - 20px)}
 .mrow{display:flex;justify-content:space-between;align-items:baseline;font-size:30px}
 .mrow b{font-size:52px;font-weight:800}
 .mbar{height:20px;border:3px solid #000;border-radius:10px;overflow:hidden;margin-top:4px}
@@ -187,6 +188,8 @@ def build_html(data):
              "fable": {"pct": 40, "resets_at": (now + timedelta(days=2, hours=5)).isoformat()}}
     c_upd = parse_time(c.get("updated")) if c.get("updated") else None
     c_txt = f"số liệu lúc {c_upd:%H:%M}" if c_upd else ""
+    if c_upd and now - c_upd > timedelta(minutes=40):
+        c_txt = f"<b class='stale'>SỐ LIỆU CŨ · {c_upd:%H:%M} {c_upd.day}/{c_upd.month} · kiểm tra máy tính</b>"
     today = f"{DAY_FULL[now.weekday()]} {now.day}/{now.month}"
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="head">Claude<span>{c_txt}</span></div>
